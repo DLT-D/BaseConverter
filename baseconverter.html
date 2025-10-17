@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BaseConverter – Diego De La Torre</title>
+  <meta name="description" content="Présentation du projet BaseConverter par Diego De La Torre – convertisseur de bases en Python (décimal, binaire, hexadécimal)." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <h1><a href="index.html">Diego<span class="highlight">.</span></a></h1>
+    </div>
+    <nav aria-label="Navigation principale">
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="compétences.html">Compétences</a></li>
+        <li><a href="projects.html" class="active" aria-current="page">Projets</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page" style="padding-top:110px">
+    <!-- En-tête -->
+    <section class="page-header">
+      <img src="assets/img/BaseConverter.png" alt="Logo BaseConverter" class="project-banner-logo" />
+      <h2>BaseConverter</h2>
+      <p class="subtitle">
+        Convertisseur d’entiers entre les bases <strong>décimale</strong>, <strong>binaire</strong> et <strong>hexadécimale</strong>, écrit en <strong>Python pur</strong>.
+      </p>
+    </section>
+
+    <!-- Présentation du projet -->
+    <section class="section">
+      <div class="project-intro">
+        <p>
+          <strong>BaseConverter</strong> est un programme Python conçu pour apprendre et automatiser la conversion entre les trois bases fondamentales de l’informatique :
+          <em>décimale</em> (base 10), <em>binaire</em> (base 2) et <em>hexadécimale</em> (base 16).
+        </p>
+
+        <p>
+          Le script repose uniquement sur la <strong>logique algorithmique</strong> et n’utilise aucune bibliothèque externe.
+          Chaque conversion est effectuée étape par étape à l’aide de boucles, puissances et dictionnaires,
+          ce qui permet de bien comprendre le fonctionnement interne des conversions numériques.
+        </p>
+      </div>
+    </section>
+
+    <!-- Fonctionnalités -->
+    <section class="section">
+      <h3>Fonctionnalités principales</h3>
+      <ul class="soft-list">
+        <li><strong>BinEnDec</strong> – Convertit un nombre binaire (ex. <code>1011</code>) en décimal (<code>11</code>).</li>
+        <li><strong>DecEnBin</strong> – Convertit un nombre décimal en binaire.</li>
+        <li><strong>BinEnHexa</strong> – Convertit un binaire en hexadécimal via un dictionnaire de correspondance.</li>
+        <li><strong>HexEnBin</strong> – Convertit un hexadécimal en binaire, en gérant la casse et les caractères invalides.</li>
+      </ul>
+    </section>
+
+    <!-- Exemple de code -->
+    <section class="section">
+      <h3>Exemple de code</h3>
+      <div class="project-intro" style="font-family: monospace; background:#121212; border:1px solid #222; border-radius:12px; padding:16px; overflow:auto;">
+<pre><code>def BinEnDec(Nbin: str) -> int:
+    Nbin = Nbin.replace(" ", "")
+    NbDec = 0
+    for i, bit in enumerate(reversed(Nbin)):
+        NbDec += int(bit) * (2 ** i)
+    return NbDec
+
+def DecEnBin(Nbdec: int) -> str:
+    bi = ""
+    while Nbdec > 0:
+        bi = str(Nbdec % 2) + bi
+        Nbdec //= 2
+    return bi
+</code></pre>
+      </div>
+      <p class="subtitle" style="margin-top:12px;">
+        Ces fonctions sont testables directement dans un interpréteur Python classique.
+      </p>
+    </section>
+
+    <!-- Stack technique -->
+    <section class="section">
+      <h3>Technologies utilisées</h3>
+      <ul class="tech-list">
+        <li><span class="chip">Python 3</span></li>
+        <li><span class="chip">Google Colab</span></li>
+        <li><span class="chip">Programmation algorithmique</span></li>
+      </ul>
+    </section>
+
+    <!-- Galerie -->
+    <section class="section">
+      <h3>Aperçu du projet</h3>
+      <div class="gallery">
+        <img src="assets/img/res.png" alt="Résultats des conversions BaseConverter">
+      </div>
+    </section>
+
+    <!-- Liens -->
+    <section class="cta section">
+      <a href="https://github.com/DLT-D" target="_blank" rel="noopener" class="btn">Code source sur GitHub</a>
+      <a href="projects.html" class="btn secondary">← Retour aux projets</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Diego De La Torre – Tous droits réservés.</p>
+  </footer>
+</body>
+</html>
